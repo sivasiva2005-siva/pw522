@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Textarea Character Counter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 120px;
+      padding: 8px;
+      font-size: 16px;
+      box-sizing: border-box;
+      resize: vertical;
+    }
+
+    .info {
+      margin-top: 6px;
+      font-size: 14px;
+      color: #555;
+    }
+
+    .counter {
+      margin-top: 4px;
+      font-size: 14px;
+    }
+
+    .warning {
+      margin-top: 4px;
+      font-size: 13px;
+      color: red;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h2>Message Box with Character Counter</h2>
+
+  <label for="message">Your message</label>
+  <textarea id="message" placeholder="Type your message here..."></textarea>
+
+  <!-- Show max allowed characters -->
+  <div class="info" id="maxInfo">200 characters max</div>
+
+  <!-- Show current / max -->
+  <div class="counter" id="charCounter">0/200 characters</div>
+
+  <!-- Warning message -->
+  <div class="warning" id="warningMessage">
+    You have reached the maximum character limit!
+  </div>
+
+  <script>
+    const textarea = document.getElementById('message');
+    const maxInfo = document.getElementById('maxInfo');
+    const charCounter = document.getElementById('charCounter');
+    const warningMessage = document.getElementById('warningMessage');
+
+    const MAX_CHARS = 200;
+
+    // Initialize text
+    maxInfo.textContent = `${MAX_CHARS} characters max`;
+    charCounter.textContent = `0/${MAX_CHARS} characters`;
+
+    textarea.addEventListener('input', function (e) {
+      let currentText = textarea.value;
+      let currentLength = currentText.length;
+
+      // If user exceeds limit, trim extra characters and show warning
+      if (currentLength > MAX_CHARS) {
+        textarea.value = currentText.substring(0, MAX_CHARS);
+        currentLength = MAX_CHARS;
+        warningMessage.style.display = 'block';
+      } else {
+        warningMessage.style.display = 'none';
+      }
+
+      // Update counter text
+      charCounter.textContent = `${currentLength}/${MAX_CHARS} characters`;
+    });
+  </script>
+</body>
+</html>
